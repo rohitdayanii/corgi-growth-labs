@@ -8,8 +8,13 @@ const MAX_INPUT_CHARS = 60_000;
 
 // Field order in each schema is deliberate: it is the order sections stream
 // into the UI (summaries first, grades/scores last).
+//
+// AUDIENCE rule prepended to every prompt: outputs are read by a non-lawyer
+// founder in their 20s, so the model must write short and plain.
+const AUDIENCE = `Your reader is a startup founder in their 20s who is NOT a lawyer and has never read an insurance policy. Write like you are texting a smart friend: plain words, short sentences, zero jargon-dumping. Every string must be BRIEF — summaries and notes max 2 short sentences, "why it matters" max 1 sentence. Never pad. If you must use an insurance term, that is fine (the UI explains terms automatically) but prefer the everyday word.\n\n`;
+
 const SYSTEM_PROMPTS: Record<string, string> = {
-  policy: `You are an expert startup insurance analyst. Analyze this policy text for a venture-backed startup. Be specific, cite the policy's own language, flag missing AI liability coverage explicitly (most carriers now carve AI errors out of E&O), benchmark D&O limits against round stage norms (seed ~$1M, Series A $2-3M+). The input includes the founder's stage — benchmark against that stage. Output ONLY valid JSON with fields in EXACTLY this order:
+  policy: `${AUDIENCE}You are an expert startup insurance analyst. Analyze this policy text for a venture-backed startup. Cite the policy's own language, flag missing AI liability coverage explicitly (most carriers now carve AI errors out of E&O), benchmark D&O limits against round stage norms (seed ~$1M, Series A $2-3M+). The input includes the founder's stage — benchmark against that stage. Output ONLY valid JSON with fields in EXACTLY this order:
 {
   "plainEnglishSummary": string,
   "coverages": [{ "type": string, "limit": string, "limitUSD": number or null (numeric per-claim/aggregate limit in USD), "verdict": "ok" | "low" | "missing" }],
@@ -19,7 +24,7 @@ const SYSTEM_PROMPTS: Record<string, string> = {
   "brokerEmail": { "subject": string, "body": string (a short, direct email the founder can send their broker asking to fix the specific gaps found — reference actual limits and exclusions, sign off as "[Your name]") },
   "overallGrade": "A" | "B" | "C" | "D" | "F"
 }`,
-  contract: `You are an expert startup insurance analyst. Extract the insurance requirements clause(s) from this contract text. If the contract contains NO insurance requirements, return all fields empty. Output ONLY valid JSON with fields in EXACTLY this order:
+  contract: `${AUDIENCE}You are an expert startup insurance analyst. Extract the insurance requirements clause(s) from this contract text. If the contract contains NO insurance requirements, return all fields empty. Output ONLY valid JSON with fields in EXACTLY this order:
 {
   "requirements": [{ "coverageType": string, "requiredLimit": string, "requiredUSD": number or null (numeric required limit in USD), "exactQuoteFromContract": string (copied VERBATIM from the contract) }],
   "missingCommon": [string (things this contract demands that startups rarely have in place)],
@@ -27,23 +32,23 @@ const SYSTEM_PROMPTS: Record<string, string> = {
   "checklist": [string (ordered todos to become compliant, plain founder-friendly English)],
   "negotiationEmail": { "subject": string, "body": string (a polite but firm email pushing back on any above-market demands with specific counter-asks; if the demands are reasonable for the deal, write a confirmation email asking for COI delivery details instead; sign off as "[Your name]") }
 }`,
-  "ai-scan": `You are an expert in AI liability and startup insurance. Assess this AI product's liability exposure. Be concrete: every exposure must include one realistic incident scenario a founder would recognize. Note that traditional carriers carve AI errors out of E&O policies. Output ONLY valid JSON with fields in EXACTLY this order:
+  "ai-scan": `${AUDIENCE}You are an expert in AI liability and startup insurance. Assess this AI product's liability exposure. Be concrete: every exposure must include one realistic incident scenario a founder would recognize, told in 1-2 short sentences. Note that traditional carriers carve AI errors out of E&O policies. Output ONLY valid JSON with fields in EXACTLY this order:
 {
   "exposures": [{ "name": string, "scenario": string, "severity": "high" | "medium" | "low" }],
   "whyEOWontCover": string,
   "recommendedCoverage": string,
   "riskScore": number (0-100)
 }`,
-  crosswalk: `You are an expert startup insurance analyst. You receive JSON with two objects: "policy" (an analysis of the startup's current insurance policy) and "contract" (insurance requirements extracted from a customer contract). For EVERY contract requirement, determine whether the policy satisfies it.
+  crosswalk: `${AUDIENCE}You are an expert startup insurance analyst. You receive JSON with two objects: "policy" (an analysis of the startup's current insurance policy) and "contract" (insurance requirements extracted from a customer contract). For EVERY contract requirement, determine whether the policy satisfies it.
 Status rules: "met" = coverage exists with limit at or above the requirement and no conflicting exclusion; "short" = coverage exists but the limit or terms fall below the requirement; "missing" = the policy has no such coverage; "unclear" = cannot be determined from the data.
 Pay special attention to CONFLICTS between contract demands and policy exclusions — e.g. the contract requires coverage for AI functionality but the policy excludes AI-generated output. List every such conflict.
 Output ONLY valid JSON with fields in EXACTLY this order:
 {
   "rows": [{ "requirement": string, "requiredLimit": string, "requiredUSD": number or null, "yourCoverage": string (matching coverage name or "None"), "yourLimit": string, "yourUSD": number or null, "status": "met" | "short" | "missing" | "unclear", "note": string (one plain-English sentence) }],
   "conflicts": [string],
-  "bottomLine": string (2-3 sentences: can they sign this contract today, and what is the fastest path to yes)
+  "bottomLine": string (max 2 short sentences: can they sign this contract today, yes or no, and the single fastest fix)
 }`,
-  stack: `You are an expert startup insurance analyst. Extract the coverage schedule from this SINGLE insurance policy document. Categorize each coverage. Detect whether the policy excludes or carves out AI-generated output / AI errors. Output ONLY valid JSON:
+  stack: `${AUDIENCE}You are an expert startup insurance analyst. Extract the coverage schedule from this SINGLE insurance policy document. Categorize each coverage. Detect whether the policy excludes or carves out AI-generated output / AI errors. Output ONLY valid JSON:
 {
   "policyName": string (short, e.g. "Tech E&O + Cyber"),
   "carrier": string,

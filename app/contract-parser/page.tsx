@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useRef, useState } from "react";
+import { Explain } from "@/components/Explain";
 import { Pipeline } from "@/components/Pipeline";
 import { SourceViewer } from "@/components/SourceViewer";
 import {
@@ -79,7 +80,7 @@ export default function ContractParser() {
       <PageHeader
         emoji="🔍"
         title="Contract Insurance Parser"
-        subtitle="Paste the MSA your enterprise customer sent over. We find the insurance clause, translate the demands, build your checklist — and draft the pushback email."
+        subtitle="Paste the contract your customer sent. We pull out what insurance they want, give you a checklist, and write the pushback email."
       />
 
       <Card className="print-hide">
@@ -153,7 +154,9 @@ export default function ContractParser() {
                   .map((r, i) => (
                     <div key={i} className="rounded-xl border border-gray-100 p-4">
                       <div className="flex flex-wrap items-baseline justify-between gap-2">
-                        <p className="font-bold">{r.coverageType}</p>
+                        <p className="font-bold">
+                          <Explain>{r.coverageType}</Explain>
+                        </p>
                         <p className="font-semibold text-corgi-600">{r.requiredLimit}</p>
                       </div>
                       {r.exactQuoteFromContract && (
@@ -190,7 +193,10 @@ export default function ContractParser() {
                 <ul className="space-y-2 text-sm text-gray-700">
                   {p.missingCommon.map((m, i) => (
                     <li key={i} className="flex gap-2">
-                      <span className="text-orange-500">•</span> {m}
+                      <span className="text-orange-500">•</span>{" "}
+                      <span>
+                        <Explain>{m}</Explain>
+                      </span>
                     </li>
                   ))}
                 </ul>
@@ -200,7 +206,9 @@ export default function ContractParser() {
             {p.deadline_or_conditions && (
               <Card>
                 <h2 className="mb-2 text-lg font-bold">⏱ Deadlines and conditions</h2>
-                <p className="text-sm text-gray-700">{p.deadline_or_conditions}</p>
+                <p className="text-sm text-gray-700">
+                  <Explain>{p.deadline_or_conditions}</Explain>
+                </p>
               </Card>
             )}
 
@@ -228,7 +236,7 @@ export default function ContractParser() {
                         htmlFor={`check-${i}`}
                         className={`text-sm ${checked.has(i) ? "text-gray-400 line-through" : "text-gray-700"}`}
                       >
-                        {item}
+                        <Explain>{item}</Explain>
                       </label>
                     </li>
                   ))}

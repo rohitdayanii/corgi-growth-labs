@@ -11,6 +11,7 @@ import {
   PrintButton,
   SampleButton,
 } from "@/components/ui";
+import { Explain, Term } from "@/components/Explain";
 import { analyze } from "@/lib/analyze";
 import { fmtUSD } from "@/lib/benchmarks";
 import { extractPdfText } from "@/lib/extract-pdf";
@@ -108,7 +109,7 @@ export default function Stack() {
       <PageHeader
         emoji="🗂"
         title="Insurance Stack"
-        subtitle="Your coverage is scattered across separate policies from different carriers. Upload them all — get one map of what you actually have, and where the holes are."
+        subtitle="Coverage spread across a few PDFs from different companies? Upload them all — see one map, and where the holes are."
       />
 
       <Card className="print-hide text-center">
@@ -202,7 +203,9 @@ export default function Stack() {
                           : "border-dashed border-gray-200"
                     }`}
                   >
-                    <p className="text-sm font-bold">{cat}</p>
+                    <p className="text-sm font-bold">
+                      <Term term={cat} />
+                    </p>
                     {best ? (
                       <>
                         <p className="mt-1 text-xl font-bold text-green-700">
@@ -253,7 +256,10 @@ export default function Stack() {
                         <ul className="mt-1 space-y-1 text-gray-600">
                           {r.keyExclusions.map((x, j) => (
                             <li key={j} className="flex gap-2">
-                              <span className="text-orange-500">•</span> {x}
+                              <span className="text-orange-500">•</span>{" "}
+                              <span>
+                                <Explain>{x}</Explain>
+                              </span>
                             </li>
                           ))}
                         </ul>

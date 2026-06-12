@@ -1,0 +1,42 @@
+// Plain-English meanings for insurance jargon, written for a non-lawyer founder.
+// Keep each under ~16 words. Keys are matched case-insensitively in rendered text.
+export const GLOSSARY: Record<string, string> = {
+  "D&O": "Directors & Officers — covers you, your board and investors if someone sues over how the company is run.",
+  "E&O": "Errors & Omissions — pays out if your product messes up and a customer loses money.",
+  "Tech E&O": "Same as E&O but for tech/software companies — covers bugs, outages and mistakes in your product.",
+  "Professional Liability": "Another name for E&O — covers mistakes in the service or product you sell.",
+  Cyber: "Covers hacks, data breaches and leaked customer data.",
+  "Cyber Liability": "Covers hacks, data breaches and leaked customer data.",
+  GL: "General Liability — basic 'someone got hurt or something got damaged' coverage.",
+  CGL: "Commercial General Liability — basic 'someone got hurt or something got damaged' coverage.",
+  "General Liability": "Basic 'someone got hurt or something got damaged' coverage.",
+  EPL: "Employment Practices Liability — covers lawsuits from employees (wrongful firing, harassment, discrimination).",
+  "Employment Practices": "Covers lawsuits from employees (wrongful firing, harassment, discrimination).",
+  "AI Liability": "Covers damage caused by your AI's mistakes — most normal policies leave this out.",
+  aggregate: "The total max the policy pays across all claims in a year.",
+  "per occurrence": "The max the policy pays for a single incident.",
+  "per claim": "The max the policy pays for a single claim.",
+  retention: "The amount you pay yourself before insurance kicks in (like a deductible).",
+  deductible: "The amount you pay yourself before insurance kicks in.",
+  premium: "What you pay for the policy — monthly or yearly.",
+  exclusion: "Stuff the policy specifically will NOT cover.",
+  "carve-out": "A specific thing the policy removes from coverage (e.g. AI mistakes).",
+  "additional insured": "Adding your customer onto your policy so they're protected too — often required in contracts.",
+  COI: "Certificate of Insurance — a one-page proof you actually have coverage. Customers ask for this.",
+  "Certificate of Insurance": "A one-page proof you actually have coverage. Customers ask for this.",
+  subrogation: "Your insurer's right to chase whoever caused the loss to get their money back.",
+  "waiver of subrogation": "You give up your insurer's right to chase the other party — customers often demand this.",
+  "primary and non-contributory": "Your policy pays first, before your customer's own insurance.",
+  "retroactive date": "Coverage only applies to things that happened after this date.",
+  "claims-made": "Only covers claims filed while the policy is active — timing matters.",
+  limit: "The most the policy will ever pay.",
+  "limit of liability": "The most the policy will ever pay.",
+  endorsement: "An add-on that changes or extends the policy.",
+  "named insured": "The company officially covered by the policy.",
+  umbrella: "Extra coverage stacked on top once your base limits run out.",
+  "excess liability": "Extra coverage stacked on top once your base limits run out.",
+  "defense costs inside the limit": "Lawyer fees come out of your coverage amount, leaving less to actually pay a claim.",
+};
+
+// Longest terms first so multi-word terms win over their sub-words.
+export const GLOSSARY_TERMS = Object.keys(GLOSSARY).sort((a, b) => b.length - a.length);

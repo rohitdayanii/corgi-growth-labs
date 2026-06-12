@@ -79,19 +79,24 @@ export function SampleButton({ onClick, label }: { onClick: () => void; label: s
   );
 }
 
-const verdictStyles: Record<string, string> = {
-  ok: "bg-green-50 text-green-700 border-green-200",
-  low: "bg-orange-50 text-orange-700 border-orange-200",
-  missing: "bg-red-50 text-red-700 border-red-200",
-  high: "bg-red-50 text-red-700 border-red-200",
-  medium: "bg-orange-50 text-orange-700 border-orange-200",
+const verdictStyles: Record<string, { cls: string; icon: string; label: string }> = {
+  ok: { cls: "bg-green-50 text-green-700 border-green-200", icon: "✓", label: "good" },
+  met: { cls: "bg-green-50 text-green-700 border-green-200", icon: "✓", label: "covered" },
+  low: { cls: "bg-orange-50 text-orange-700 border-orange-200", icon: "⚠", label: "too low" },
+  short: { cls: "bg-orange-50 text-orange-700 border-orange-200", icon: "⚠", label: "short" },
+  missing: { cls: "bg-red-50 text-red-700 border-red-200", icon: "✕", label: "missing" },
+  high: { cls: "bg-red-50 text-red-700 border-red-200", icon: "🔴", label: "high" },
+  medium: { cls: "bg-orange-50 text-orange-700 border-orange-200", icon: "🟠", label: "medium" },
+  low_sev: { cls: "bg-gray-50 text-gray-600 border-gray-200", icon: "🟢", label: "low" },
+  unclear: { cls: "bg-gray-50 text-gray-600 border-gray-200", icon: "?", label: "unclear" },
 };
 
-export function Chip({ value }: { value: string }) {
-  const style = verdictStyles[value] ?? "bg-gray-50 text-gray-700 border-gray-200";
+export function Chip({ value, kind = "verdict" }: { value: string; kind?: "verdict" | "severity" }) {
+  const key = kind === "severity" && value === "low" ? "low_sev" : value;
+  const v = verdictStyles[key] ?? { cls: "bg-gray-50 text-gray-700 border-gray-200", icon: "•", label: value };
   return (
-    <span className={`inline-block rounded-full border px-3 py-0.5 text-xs font-semibold uppercase tracking-wide ${style}`}>
-      {value}
+    <span className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-bold ${v.cls}`}>
+      <span aria-hidden>{v.icon}</span> {v.label}
     </span>
   );
 }
@@ -132,14 +137,28 @@ export function CorgiCTA({ text }: { text: string }) {
 }
 
 export function EmailCard({ title, email }: { title: string; email: { subject: string; body: string } }) {
+  const [open, setOpen] = useState(false);
   return (
     <Card>
-      <div className="mb-3 flex items-center justify-between gap-2">
-        <h2 className="text-lg font-bold">{title}</h2>
-        <CopyButton text={`Subject: ${email.subject}\n\n${email.body}`} />
+      <div className="flex items-center justify-between gap-2">
+        <h2 className="text-base font-bold">{title}</h2>
+        <div className="flex gap-2">
+          <button
+            type="button"
+            onClick={() => setOpen((o) => !o)}
+            className="print-hide rounded-full border border-gray-200 px-4 py-1.5 text-sm font-semibold transition hover:border-corgi-500 hover:text-corgi-600"
+          >
+            {open ? "Hide" : "Read it"}
+          </button>
+          <CopyButton text={`Subject: ${email.subject}\n\n${email.body}`} label="Copy email" />
+        </div>
       </div>
-      <p className="mb-2 text-sm font-semibold text-gray-700">Subject: {email.subject}</p>
-      <p className="whitespace-pre-wrap rounded-xl bg-gray-50 p-4 text-sm text-gray-700">{email.body}</p>
+      {open && (
+        <div className="mt-3">
+          <p className="mb-2 text-sm font-semibold text-gray-700">Subject: {email.subject}</p>
+          <p className="whitespace-pre-wrap rounded-xl bg-gray-50 p-4 text-sm text-gray-700">{email.body}</p>
+        </div>
+      )}
     </Card>
   );
 }

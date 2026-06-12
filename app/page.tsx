@@ -5,32 +5,28 @@ const tools = [
     href: "/policy-decoder",
     emoji: "📄",
     name: "Policy Decoder",
-    blurb:
-      "Upload your policy PDF. Get a graded scorecard with every red flag pinned to the policy's own language — click any finding to see the exact clause.",
+    blurb: "Upload your policy. Get a grade and what's missing — in plain English.",
     cta: "Decode my policy",
   },
   {
     href: "/contract-parser",
     emoji: "🔍",
-    name: "Contract Insurance Parser",
-    blurb:
-      "Paste the enterprise MSA. We extract exactly what insurance they demand, build your compliance checklist — and draft the pushback email.",
+    name: "Contract Parser",
+    blurb: "Paste the customer contract. See what insurance they want + a checklist.",
     cta: "Parse a contract",
   },
   {
     href: "/ai-liability-scan",
     emoji: "🤖",
     name: "AI Liability Scanner",
-    blurb:
-      "Shipping AI features? Most carriers quietly carve AI errors out of E&O. See your exposure score with concrete incident scenarios.",
+    blurb: "Shipping AI? Most insurance quietly leaves it out. See your exposure.",
     cta: "Scan my exposure",
   },
   {
     href: "/badge",
     emoji: "✅",
     name: "Insured Badge",
-    blurb:
-      "Closing an enterprise deal? Generate a shareable coverage badge and embed it on your site or in the deal room.",
+    blurb: "Closing a deal? Make a shareable 'we're covered' badge in seconds.",
     cta: "Make my badge",
   },
 ];
@@ -41,7 +37,7 @@ const powerTools = [
     emoji: "⚖️",
     name: "Coverage Gap Check",
     blurb:
-      "The killer question: does your policy satisfy the contract you are about to sign? Decoder + Parser results cross-checked, requirement by requirement, with dollar shortfalls computed from the documents.",
+      "The big one: does what you have cover what the contract wants? Line by line, with the dollar gaps in red.",
     cta: "Run the gap check",
   },
   {
@@ -49,7 +45,7 @@ const powerTools = [
     emoji: "🗂",
     name: "Insurance Stack",
     blurb:
-      "Your coverage lives in 3 PDFs from 3 carriers. Upload them all and get one merged map of what you actually have — with the holes glowing red.",
+      "Coverage in 3 PDFs from 3 companies? Upload them all, see one map — with the holes glowing red.",
     cta: "Map my stack",
   },
 ];
@@ -65,10 +61,9 @@ export default function Home() {
           Free tools for founders who{" "}
           <span className="text-corgi-500">hate insurance paperwork</span>
         </h1>
-        <p className="mx-auto mt-6 max-w-2xl text-lg text-gray-600">
-          You did not start a company to read exclusion clauses. Decode your policy, parse the
-          enterprise contract, cross-check the two, and get back to building — in minutes, not
-          meetings.
+        <p className="mx-auto mt-6 max-w-xl text-lg text-gray-600">
+          You didn&apos;t start a company to read fine print. We read it for you — and explain
+          every confusing word. Minutes, not meetings.
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <Link
@@ -126,13 +121,12 @@ export default function Home() {
       </section>
 
       <section className="border-t border-gray-100 pb-20 pt-10 text-center text-sm text-gray-500">
-        <p className="mx-auto max-w-2xl">
-          Analyses stream in live, every finding cites your document&apos;s own language, dollar
-          math is computed in code, and benchmarks come from curated market data —{" "}
+        <p className="mx-auto max-w-xl">
+          See a confusing word? Hover or tap it for a plain-English meaning — everywhere on the
+          site.{" "}
           <Link href="/methodology" className="font-medium text-ink underline decoration-corgi-500 underline-offset-2">
-            see exactly how it works
+            How it works
           </Link>
-          .
         </p>
       </section>
     </div>

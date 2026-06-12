@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Explain } from "@/components/Explain";
 import { Pipeline } from "@/components/Pipeline";
 import {
   BackLink,
@@ -101,7 +102,7 @@ export default function AiLiabilityScan() {
       <PageHeader
         emoji="🤖"
         title="AI Liability Scanner"
-        subtitle="Describe what your AI product does. We map your real exposure — with concrete incident scenarios, not vague risk-speak."
+        subtitle="Tell us what your AI does. We show what could go wrong — with real examples — and why your insurance might not cover it."
       />
 
       <Card className="print-hide">
@@ -175,11 +176,11 @@ export default function AiLiabilityScan() {
                     <Card key={i}>
                       <div className="mb-2 flex items-start justify-between gap-2">
                         <h3 className="font-bold">{ex.name}</h3>
-                        {ex.severity && <Chip value={ex.severity} />}
+                        {ex.severity && <Chip value={ex.severity} kind="severity" />}
                       </div>
                       <p className="text-sm text-gray-600">
                         <span className="font-semibold text-gray-700">How it goes wrong: </span>
-                        {ex.scenario}
+                        <Explain>{ex.scenario}</Explain>
                       </p>
                     </Card>
                   ))}
@@ -191,14 +192,18 @@ export default function AiLiabilityScan() {
                 <h2 className="mb-2 text-lg font-bold text-orange-800">
                   ⚠️ Why your E&O probably will not pay
                 </h2>
-                <p className="text-sm text-orange-900">{p.whyEOWontCover}</p>
+                <p className="text-sm text-orange-900">
+                  <Explain>{p.whyEOWontCover}</Explain>
+                </p>
               </div>
             )}
 
             {p.recommendedCoverage && (
               <Card>
                 <h2 className="mb-2 text-lg font-bold">What you actually need</h2>
-                <p className="text-sm text-gray-700">{p.recommendedCoverage}</p>
+                <p className="text-sm text-gray-700">
+                  <Explain>{p.recommendedCoverage}</Explain>
+                </p>
               </Card>
             )}
 

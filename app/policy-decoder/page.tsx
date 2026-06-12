@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { BenchmarkChart } from "@/components/BenchmarkChart";
+import { Explain } from "@/components/Explain";
 import { Pipeline } from "@/components/Pipeline";
 import { SourceViewer } from "@/components/SourceViewer";
 import {
@@ -87,7 +88,7 @@ export default function PolicyDecoder() {
       <PageHeader
         emoji="📄"
         title="Policy Decoder"
-        subtitle="Upload your policy PDF and get a plain-English scorecard with every finding pinned to the policy's own language. The PDF is read in your browser — nothing is stored on a server."
+        subtitle="Drop in your policy PDF. Get a grade and what's missing — in plain English. Read in your browser, nothing stored."
       />
 
       <Card className="print-hide text-center">
@@ -158,7 +159,9 @@ export default function PolicyDecoder() {
                   <p className="animate-pulse text-7xl font-bold text-gray-200">?</p>
                 )}
               </div>
-              <p className="text-gray-700">{p.plainEnglishSummary}</p>
+              <p className="text-gray-700">
+                <Explain>{p.plainEnglishSummary}</Explain>
+              </p>
             </Card>
 
             {!!p.coverages?.length && (
@@ -178,7 +181,9 @@ export default function PolicyDecoder() {
                         .filter((c) => c?.type)
                         .map((c, i) => (
                           <tr key={i} className="border-b border-gray-100">
-                            <td className="py-3 pr-4 font-medium">{c.type}</td>
+                            <td className="py-3 pr-4 font-medium">
+                              <Explain>{c.type}</Explain>
+                            </td>
                             <td className="py-3 pr-4 text-gray-600">{c.limit}</td>
                             <td className="py-3">{c.verdict && <Chip value={c.verdict} />}</td>
                           </tr>
@@ -203,10 +208,14 @@ export default function PolicyDecoder() {
                   .map((g, i) => (
                     <Card key={i}>
                       <div className="mb-2 flex items-start justify-between gap-2">
-                        <h3 className="font-bold">{g.title}</h3>
-                        {g.severity && <Chip value={g.severity} />}
+                        <h3 className="font-bold">
+                          <Explain>{g.title}</Explain>
+                        </h3>
+                        {g.severity && <Chip value={g.severity} kind="severity" />}
                       </div>
-                      <p className="text-sm text-gray-600">{g.why_it_matters}</p>
+                      <p className="text-sm text-gray-600">
+                        <Explain>{g.why_it_matters}</Explain>
+                      </p>
                     </Card>
                   ))}
               </div>
@@ -222,7 +231,7 @@ export default function PolicyDecoder() {
                       <li key={i} className="flex gap-2">
                         <span className="text-red-500">•</span>
                         <span>
-                          {f.plain}{" "}
+                          <Explain>{f.plain}</Explain>{" "}
                           {f.quote && (
                             <button
                               type="button"
@@ -253,7 +262,9 @@ export default function PolicyDecoder() {
             {p.stageBenchmark && (
               <Card>
                 <h2 className="mb-2 text-lg font-bold">How you stack up at {stage}</h2>
-                <p className="text-sm text-gray-700">{p.stageBenchmark}</p>
+                <p className="text-sm text-gray-700">
+                  <Explain>{p.stageBenchmark}</Explain>
+                </p>
               </Card>
             )}
 

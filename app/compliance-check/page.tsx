@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { Explain } from "@/components/Explain";
 import { Pipeline } from "@/components/Pipeline";
 import {
   BackLink,
@@ -26,13 +27,6 @@ import {
   type SavedPolicy,
 } from "@/lib/storage";
 import type { ContractResult, CrosswalkResult, PolicyResult } from "@/lib/types";
-
-const statusStyle: Record<string, string> = {
-  met: "ok",
-  short: "low",
-  missing: "missing",
-  unclear: "medium",
-};
 
 export default function ComplianceCheck() {
   const [policy, setPolicy] = useState<SavedPolicy | null>(null);
@@ -130,7 +124,7 @@ export default function ComplianceCheck() {
       <PageHeader
         emoji="⚖️"
         title="Coverage Gap Check"
-        subtitle="The question that actually matters: does your policy satisfy the contract you are about to sign? Requirement-by-requirement verdicts, with dollar shortfalls computed from the documents."
+        subtitle="The big one: does what you have cover what the contract wants? Line by line, with the dollar gaps."
       />
 
       <div className="print-hide grid gap-4 sm:grid-cols-2">
@@ -255,7 +249,9 @@ export default function ComplianceCheck() {
                   <tbody>
                     {rows.map((r, i) => (
                       <tr key={i} className="border-b border-gray-100 align-top">
-                        <td className="py-3 pr-4 font-medium">{r.requirement}</td>
+                        <td className="py-3 pr-4 font-medium">
+                          <Explain>{r.requirement}</Explain>
+                        </td>
                         <td className="py-3 pr-4 text-gray-600">{r.requiredLimit}</td>
                         <td className="py-3 pr-4 text-gray-600">
                           {r.yourCoverage}
@@ -266,10 +262,10 @@ export default function ComplianceCheck() {
                             </span>
                           ) : null}
                         </td>
-                        <td className="py-3 pr-4">
-                          {r.status && <Chip value={statusStyle[r.status] ?? r.status} />}
+                        <td className="py-3 pr-4">{r.status && <Chip value={r.status} />}</td>
+                        <td className="py-3 text-gray-600">
+                          <Explain>{r.note}</Explain>
                         </td>
-                        <td className="py-3 text-gray-600">{r.note}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -288,7 +284,10 @@ export default function ComplianceCheck() {
                 <ul className="space-y-2 text-sm text-red-900">
                   {p.conflicts.map((c, i) => (
                     <li key={i} className="flex gap-2">
-                      <span>•</span> {c}
+                      <span>•</span>{" "}
+                      <span>
+                        <Explain>{c}</Explain>
+                      </span>
                     </li>
                   ))}
                 </ul>
@@ -298,7 +297,9 @@ export default function ComplianceCheck() {
             {p?.bottomLine && (
               <Card className="border-corgi-100 bg-corgi-50">
                 <h2 className="mb-2 text-lg font-bold">The bottom line</h2>
-                <p className="text-sm text-gray-800">{p.bottomLine}</p>
+                <p className="text-sm text-gray-800">
+                  <Explain>{p.bottomLine}</Explain>
+                </p>
               </Card>
             )}
 
