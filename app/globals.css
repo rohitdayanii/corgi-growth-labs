@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-white text-ink antialiased;
+}
+
+@media print {
+  .print-hide {
+    display: none !important;
+  }
+  main {
+    padding: 0;
+  }
+}
